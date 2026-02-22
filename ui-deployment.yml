@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: truharvest-ui
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: truharvest-ui
+  template:
+    metadata:
+      labels:
+        app: truharvest-ui
+    spec:
+      containers:
+        - name: truharvest-ui
+          image: yankurdev/truharvest-ui:latest
+          ports:
+            - containerPort: 80

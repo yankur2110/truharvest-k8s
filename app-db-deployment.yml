@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app-db
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: app-db
+  template:
+    metadata:
+      labels:
+        app: app-db
+    spec:
+      containers:
+        - name: app-db
+          image: postgres:16
+          ports:
+            - containerPort: 5432
+          env:
+            - name: POSTGRES_DB
+              value: truharvest
+            - name: POSTGRES_USER
+              value: truharvest
+            - name: POSTGRES_PASSWORD
+              value: truharvest123
+          volumeMounts:
+            - name: app-db-storage
+              mountPath: /var/lib/postgresql/data
+      volumes:
+        - name: app-db-storage
+          persistentVolumeClaim:
+            claimName: app-db-pvc
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: app-db-pvc
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi

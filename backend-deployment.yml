@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: truharvest-backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: truharvest-backend
+  template:
+    metadata:
+      labels:
+        app: truharvest-backend
+    spec:
+      containers:
+        - name: truharvest-backend
+          image: yankurdev/truharvest-backend:latest
+          ports:
+            - containerPort: 8080
+          env:
+            - name: DB_HOST
+              value: app-db-service
+            - name: DB_PORT
+              value: "5432"
+            - name: DB_NAME
+              value: truharvest
+            - name: DB_USERNAME
+              value: truharvest
+            - name: DB_PASSWORD
+              value: truharvest123
+            - name: KEYCLOAK_ISSUER_URI
+              value: http://keycloak-service:8080/realms/truharvest
